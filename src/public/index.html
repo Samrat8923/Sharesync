@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareSync - Premium File Sharing</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">ShareSync</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button class="nav-item" data-tab="send">
+                    <i data-lucide="send"></i> Share Files
+                </button>
+                <button class="nav-item" data-tab="files">
+                    <i data-lucide="files"></i> Shared Files
+                </button>
+                <button class="nav-item" data-tab="receive">
+                    <i data-lucide="download"></i> Receive Area
+                </button>
+                <button class="nav-item" data-tab="devices">
+                    <i data-lucide="smartphone"></i> Devices
+                    <span class="badge badge-success count-badge" id="device-count-badge">0</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="theme-toggle-btn">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                    <span class="toggle-text">Toggle Theme</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p class="header-subtitle" id="page-subtitle">Overview of your shared assets and activity</p>
+                </div>
+                <div class="connection-status">
+                    <span class="status-dot online"></span>
+                    <span id="status-text">Connected</span>
+                </div>
+            </header>
+
+            <!-- Scrollable Viewport -->
+            <div class="viewport">
+                <!-- TAB: DASHBOARD -->
+                <section class="tab-panel active" id="tab-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon-wrap bg-primary-soft">
+                                <i data-lucide="database"></i>
+                            </div>
+                            <div class="stat-data">
+                                <span class="stat-value" id="stat-storage">0 B</span>
+                                <span class="stat-label">Storage Used</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon-wrap bg-success-soft">
+                                <i data-lucide="folder-open"></i>
+                            </div>
+                            <div class="stat-data">
+                                <span class="stat-value" id="stat-files">0</span>
+                                <span class="stat-label">Active Shares</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon-wrap bg-warning-soft">
+                                <i data-lucide="download-cloud"></i>
+                            </div>
+                            <div class="stat-data">
+                                <span class="stat-value" id="stat-downloads">0</span>
+                                <span class="stat-label">Total Downloads</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon-wrap bg-info-soft">
+                                <i data-lucide="upload-cloud"></i>
+                            </div>
+                            <div class="stat-data">
+                                <span class="stat-value" id="stat-uploads">0</span>
+                                <span class="stat-label">Total Uploads</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-layout">
+                        <!-- Quick Share Quick Links -->
+                        <div class="card flex-1">
+                            <div class="card-header">
+                                <h3 class="card-title">Quick Share Channels</h3>
+                            </div>
+                            <div class="card-body gap-16">
+                                <div class="qr-share-section">
+                                    <div class="qr-box-container">
+                                        <div class="qr-placeholder" id="dash-qr"></div>
+                                        <span class="qr-caption">Scan to Upload / Receive</span>
+                                    </div>
+                                    <div class="qr-details">
+                                        <h4 class="share-subtitle">Access Points</h4>
+                                        <div class="url-copy-box">
+                                            <span class="url-display" id="dash-url-send">http://localhost:3001/send</span>
+                                            <button class="btn btn-icon copy-btn" data-target="dash-url-send">
+                                                <i data-lucide="copy"></i>
+                                            </button>
+                                        </div>
+                                        <div class="url-copy-box">
+                                            <span class="url-display" id="dash-url-receive">http://localhost:3001/receive</span>
+                                            <button class="btn btn-icon copy-btn" data-target="dash-url-receive">
+                                                <i data-lucide="copy"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Activity Feed -->
+                        <div class="card flex-1">
+                            <div class="card-header">
+                                <h3 class="card-title">Recent Connections</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="device-list-mini" id="recent-devices-list">
+                                    <div class="empty-state">
+                                        <i data-lucide="smartphone"></i>
+                                        <p>No active connections</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: SHARE FILES (SEND) -->
+                <section class="tab-panel" id="tab-send">
+                    <div class="upload-container">
+                        <!-- Upload Form -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Upload & Encrypt Assets</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="upload-form" class="gap-16">
+                                    <!-- Drag and Drop Area -->
+                                    <div class="drop-zone" id="drop-zone">
+                                        <i data-lucide="cloud-upload" class="drop-icon"></i>
+                                        <p class="drop-text">Drag & drop files or folders here</p>
+                                        <span class="drop-or">or</span>
+                                        <div class="drop-buttons">
+                                            <label class="btn btn-primary" for="file-picker">Choose Files</label>
+                                            <label class="btn btn-secondary" for="folder-picker">Choose Folder</label>
+                                        </div>
+                                        <input type="file" id="file-picker" multiple style="display: none;">
+                                        <input type="file" id="folder-picker" webkitdirectory directory multiple style="display: none;">
+                                    </div>
+
+                                    <!-- Selected Files List Preview -->
+                                    <div class="selected-files-container" id="selected-files-container" style="display: none;">
+                                        <div class="selected-header">
+                                            <span id="selected-count">0 files selected</span>
+                                            <button type="button" class="btn btn-sm btn-ghost" id="clear-selected-btn">Clear All</button>
+                                        </div>
+                                        <div class="selected-list" id="selected-files-list"></div>
+                                    </div>
+
+                                    <!-- Share Settings -->
+                                    <div class="share-settings-grid">
+                                        <div class="settings-column">
+                                            <label class="input-label">Share Lifespan (Expiration)</label>
+                                            <select class="input-select" id="share-expiry" name="expiry">
+                                                <option value="">Never Expire</option>
+                                                <option value="10">10 Minutes</option>
+                                                <option value="30">30 Minutes</option>
+                                                <option value="60">1 Hour</option>
+                                                <option value="360">6 Hours</option>
+                                                <option value="1440">24 Hours</option>
+                                            </select>
+                                        </div>
+                                        <div class="settings-column">
+                                            <label class="input-label">Download Limit</label>
+                                            <select class="input-select" id="share-limit" name="limit">
+                                                <option value="">Unlimited Downloads</option>
+                                                <option value="1">One-Time Download</option>
+                                                <option value="5">5 Downloads</option>
+                                                <option value="10">10 Downloads</option>
+                                                <option value="50">50 Downloads</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Encryption Toggle & Fields -->
+                                    <div class="encryption-settings card-bordered">
+                                        <div class="checkbox-row">
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" id="encrypt-check" name="encrypt">
+                                                <span class="checkmark"></span>
+                                                Encrypt Assets with AES-256
+                                            </label>
+                                        </div>
+                                        <div class="encryption-fields" id="encryption-fields" style="display: none;">
+                                            <div class="input-row">
+                                                <div class="input-group">
+                                                    <label class="input-label">Password</label>
+                                                    <div class="password-input-wrap">
+                                                        <input type="password" id="encrypt-pass" class="input-text" placeholder="Enter secure password" autocomplete="new-password">
+                                                        <button type="button" class="password-toggle-btn" data-target="encrypt-pass">
+                                                            <i data-lucide="eye"></i>
+                                                        </button>
+                                                    </div>
+                                                    <!-- Password Strength Meter -->
+                                                    <div class="strength-meter">
+                                                        <div class="strength-bar" id="strength-bar"></div>
+                                                    </div>
+                                                    <span class="strength-label" id="strength-label">Weak password</span>
+                                                </div>
+                                                <div class="input-group">
+                                                    <label class="input-label">Confirm Password</label>
+                                                    <div class="password-input-wrap">
+                                                        <input type="password" id="encrypt-pass-confirm" class="input-text" placeholder="Confirm password" autocomplete="new-password">
+                                                        <button type="button" class="password-toggle-btn" data-target="encrypt-pass-confirm">
+                                                            <i data-lucide="eye"></i>
+                                                        </button>
+                                                    </div>
+                                                    <span class="error-text" id="confirm-error" style="display: none;">Passwords do not match</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <button type="submit" class="btn btn-primary btn-block btn-lg" id="upload-submit-btn">
+                                        <i data-lucide="upload-cloud"></i> Share Upload
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Progress Overlay Container -->
+                        <div class="upload-progress-card" id="upload-progress-card" style="display: none;">
+                            <div class="progress-header">
+                                <span class="progress-title" id="progress-title">Uploading...</span>
+                                <span class="progress-pct" id="progress-pct">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+                            </div>
+                            <div class="progress-details" id="progress-details">0 of 0 files uploaded</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: SHARED FILES -->
+                <section class="tab-panel" id="tab-files">
+                    <div class="files-container">
+                        <!-- Toolbar -->
+                        <div class="toolbar">
+                            <div class="search-wrap">
+                                <i data-lucide="search" class="search-icon"></i>
+                                <input type="text" id="file-search" class="input-text search-input" placeholder="Search files...">
+                            </div>
+                            <div class="sort-wrap">
+                                <label class="input-label-sm">Sort by:</label>
+                                <select id="file-sort" class="input-select-sm">
+                                    <option value="date-desc">Newest First</option>
+                                    <option value="date-asc">Oldest First</option>
+                                    <option value="name-asc">Name (A-Z)</option>
+                                    <option value="name-desc">Name (Z-A)</option>
+                                    <option value="size-desc">Largest First</option>
+                                    <option value="size-asc">Smallest First</option>
+                                    <option value="type-asc">File Type</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- File Grid/List -->
+                        <div class="files-grid" id="shared-files-grid">
+                            <!-- Populated by JavaScript -->
+                            <div class="empty-state">
+                                <i data-lucide="folder-open"></i>
+                                <h3>No files shared yet</h3>
+                                <p>Files you share or receive will appear here.</p>
+                                <button class="btn btn-primary" onclick="switchTab('send')">Share a File</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: RECEIVE AREA -->
+                <section class="tab-panel" id="tab-receive">
+                    <div class="receive-container">
+                        <div class="card max-w-600 mx-auto">
+                            <div class="card-header">
+                                <h3 class="card-title">Incoming Transfers</h3>
+                                <span class="pill pill-success">Active Receiver</span>
+                            </div>
+                            <div class="card-body gap-24 align-center">
+                                <p class="text-center text-muted">Other devices on your Wi-Fi network can scan this QR code or navigate to the link to upload files directly to your device.</p>
+                                <div class="qr-badge-wrap">
+                                    <div class="qr-wrap-large" id="receive-qr"></div>
+                                </div>
+                                <div class="url-copy-box width-full">
+                                    <span class="url-display" id="receive-url-display">http://localhost:3001/receive</span>
+                                    <button class="btn btn-icon copy-btn" data-target="receive-url-display">
+                                        <i data-lucide="copy"></i>
+                                    </button>
+                                </div>
+                                <div class="receive-stats">
+                                    <div class="receive-stat">
+                                        <span class="stat-mini-val" id="receive-count">0</span>
+                                        <span class="stat-mini-label">Files Received</span>
+                                    </div>
+                                    <div class="receive-divider"></div>
+                                    <div class="receive-stat">
+                                        <span class="stat-mini-val" id="receive-storage">0 B</span>
+                                        <span class="stat-mini-label">Total Size</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: CONNECTED DEVICES -->
+                <section class="tab-panel" id="tab-devices">
+                    <div class="card max-w-800 mx-auto">
+                        <div class="card-header">
+                            <h3 class="card-title">Connected Devices</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="device-grid" id="devices-grid">
+                                <!-- Populated by JS -->
+                                <div class="empty-state">
+                                    <i data-lucide="smartphone"></i>
+                                    <h3>No connected devices</h3>
+                                    <p>Scan the QR codes with other devices to establish a connection.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: DECRYPTION PASSWORD -->
+    <div class="modal-overlay" id="decrypt-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title"><i data-lucide="lock" class="icon-secured"></i> Decrypt & Download</h3>
+                <button class="close-modal-btn" id="decrypt-close">&times;</button>
+            </div>
+            <div class="modal-body gap-16">
+                <p>This file is encrypted. Enter the correct password to download it.</p>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="decrypt-pass-input" class="input-text" placeholder="Enter password">
+                        <button type="button" class="password-toggle-btn" data-target="decrypt-pass-input">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-text" id="decrypt-error" style="display: none;">Incorrect password. Try again.</span>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="decrypt-cancel">Cancel</button>
+                    <button class="btn btn-primary" id="decrypt-submit">Decrypt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: FILE PREVIEW -->
+    <div class="modal-overlay" id="preview-modal">
+        <div class="modal-box modal-box-large">
+            <div class="modal-header">
+                <h3 class="modal-title" id="preview-title">File Preview</h3>
+                <button class="close-modal-btn" id="preview-close">&times;</button>
+            </div>
+            <div class="modal-body align-center justify-center p-0" id="preview-body" style="min-height: 300px;">
+                <!-- Content generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+    <script src="/js/app.js"></script>
+</body>
+</html>

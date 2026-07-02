@@ -1,69 +1,490 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-    <head>
-        <meta charset="utf-8">
-        <title>upload</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-    </head>
-
-    <style type="text/css">
-        body {
-            background-color: #005bff47;
-            margin: 0;
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>ShareSync - Upload Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-app: #030712;
+            --bg-card: #0f172a;
+            --border-color: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-soft: rgba(59, 130, 246, 0.1);
+            --success: #10b981;
+            --success-soft: rgba(16, 185, 129, 0.1);
+            --error: #ef4444;
+            --error-soft: rgba(239, 68, 68, 0.1);
+            --warning: #f59e0b;
         }
 
-        #uploadForm {
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 100vh;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            display: flex;
             flex-direction: column;
+            gap: 24px;
         }
 
-        #share-container {
-            padding: 16px;
-            background-color: blueviolet;
-            border: 5px solid #181818;
-            font-size: 32px;
-            font-size: 5vw;
-            font-family: monospace;
-            box-sizing: content-box;
-            font-weight: bolder;
+        .header {
             text-align: center;
-            color: #181818;
-        }
-        
-        a {
-            font-size: 32px;
-            font-size: 5vw;
-            font-family: monospace;
-            font-weight: bolder;
         }
 
-        #share-container {
-            margin-bottom: 20px;
+        .logo {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--border-color);
+            background-color: rgba(255,255,255,0.01);
+            border-radius: 12px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .drop-zone.dragover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .drop-icon {
+            width: 40px;
+            height: 40px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .drop-text {
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .encrypt-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .encrypt-fields {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: slideDown 0.2s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .input-text {
+            font-family: inherit;
+            background: #030712;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            outline: none;
+            width: 100%;
+        }
+
+        .input-text:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-muted);
+            color: var(--text-main);
+        }
+
+        /* Status overlays */
+        .status-box {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-success {
+            display: flex;
+            background-color: var(--success-soft);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .status-error {
+            display: flex;
+            background-color: var(--error-soft);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .status-info {
+            display: flex;
+            background-color: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Progress Bar */
+        .progress-box {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .progress-track {
+            height: 6px;
+            background-color: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .links-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            font-size: 13px;
+        }
+
+        .link {
+            color: var(--primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        .selected-file-name {
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--success);
+            word-break: break-all;
         }
     </style>
-
-    <body>
-        <form ref='uploadForm' 
-          id='uploadForm' 
-          action='/upload' 
-          method='post' 
-          encType="multipart/form-data">
-            <div id="share-container">
-                <label id="share" for="file-input" class="btn">Share file🚀</label>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="logo">🚀</div>
+                <h1 class="title">ShareSync Portal</h1>
+                <p class="subtitle">Upload files directly to the host machine</p>
             </div>
-            <a href="{shareAddress}" target="_blank">View directory📁<a/>
-            <input id="file-input" type="file" name="selected" style="visibility:hidden; display:none;"/>
-        </form>
-    </body>
+
+            <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data" class="card" style="padding:0; box-shadow:none; border:none; background:transparent;">
+                <!-- Drag and drop zone -->
+                <div class="drop-zone" id="drop-zone">
+                    <i data-lucide="cloud-upload" class="drop-icon"></i>
+                    <p class="drop-text" id="drop-text">Drag & drop a file here or click to select</p>
+                    <input id="file-input" type="file" name="selected" style="display:none;" required/>
+                </div>
+
+                <div id="selected-file-display" class="selected-file-name" style="display:none;"></div>
+
+                <!-- Encryption settings -->
+                <div class="input-group">
+                    <label class="encrypt-toggle">
+                        <input type="checkbox" id="encryptCheckbox" name="encrypt" value="true">
+                        Encrypt file with password
+                    </label>
+                </div>
+
+                <div class="encrypt-fields" id="passwordContainer">
+                    <div class="input-group">
+                        <label class="input-label" for="password">Decryption Password</label>
+                        <input type="password" id="password" name="password" class="input-text" placeholder="Enter secure password">
+                    </div>
+                </div>
+
+                <!-- Progress box -->
+                <div class="progress-box" id="progress-box">
+                    <div class="progress-header">
+                        <span id="progress-title">Uploading...</span>
+                        <span id="progress-pct">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Status alert -->
+                <div id="status-message" class="status-box"></div>
+
+                <!-- Action Button -->
+                <button type="submit" class="btn" id="submit-btn">
+                    <i data-lucide="send"></i> Upload File
+                </button>
+            </form>
+
+            <div class="links-row">
+                <a href="{shareAddress}" class="link" target="_blank">
+                    <i data-lucide="folder"></i> View Directory
+                </a>
+            </div>
+        </div>
+    </div>
 
     <script>
-        document.getElementById("file-input").onchange = function() {
-            document.getElementById("uploadForm").submit();
-            document.getElementById("share").innerText = "Sending...";
-        };
-    </script>
+        // Init icons
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
 
+        const dropZone = document.getElementById("drop-zone");
+        const fileInput = document.getElementById("file-input");
+        const selectedDisplay = document.getElementById("selected-file-display");
+        const encryptCheckbox = document.getElementById("encryptCheckbox");
+        const passwordContainer = document.getElementById("passwordContainer");
+        const passwordInput = document.getElementById("password");
+        const statusEl = document.getElementById("status-message");
+        const form = document.getElementById("uploadForm");
+        const progressBox = document.getElementById("progress-box");
+        const progressFill = document.getElementById("progress-fill");
+        const progressPct = document.getElementById("progress-pct");
+        const progressTitle = document.getElementById("progress-title");
+        const submitBtn = document.getElementById("submit-btn");
+
+        // Drag/drop events
+        dropZone.addEventListener("click", () => fileInput.click());
+        
+        dropZone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            dropZone.classList.add("dragover");
+        });
+
+        dropZone.addEventListener("dragleave", () => {
+            dropZone.classList.remove("dragover");
+        });
+
+        dropZone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            dropZone.classList.remove("dragover");
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                triggerFileSelected();
+            }
+        });
+
+        fileInput.addEventListener("change", triggerFileSelected);
+
+        function triggerFileSelected() {
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                selectedDisplay.textContent = `Selected: ${file.name} (${formatBytes(file.size)})`;
+                selectedDisplay.style.display = "block";
+            }
+        }
+
+        // Toggle Password container
+        encryptCheckbox.addEventListener("change", function() {
+            passwordContainer.style.display = this.checked ? "flex" : "none";
+            if (!this.checked) {
+                passwordInput.value = "";
+            }
+        });
+
+        // Form Submit
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            if (fileInput.files.length === 0) {
+                showStatus("Please select a file to upload first.", "error");
+                return;
+            }
+
+            if (encryptCheckbox.checked && !passwordInput.value) {
+                showStatus("Please enter a password for encryption.", "error");
+                return;
+            }
+
+            try {
+                // UI states
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = "Processing...";
+                progressBox.style.display = "flex";
+                progressFill.style.width = "0%";
+                progressPct.textContent = "0%";
+                statusEl.style.display = "none";
+
+                const formData = new FormData(form);
+                const xhr = new XMLHttpRequest();
+                xhr.open("POST", form.action, true);
+
+                xhr.upload.addEventListener("progress", (event) => {
+                    if (event.lengthComputable) {
+                        const pct = Math.round((event.loaded / event.total) * 100);
+                        progressFill.style.width = `${pct}%`;
+                        progressPct.textContent = `${pct}%`;
+                        progressTitle.textContent = encryptCheckbox.checked ? "Encrypting and uploading..." : "Uploading...";
+                    }
+                });
+
+                xhr.onload = () => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i data-lucide="send"></i> Upload File';
+                    if (window.lucide) window.lucide.createIcons();
+
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        showStatus("✅ File uploaded and saved successfully!", "success");
+                        form.reset();
+                        selectedDisplay.style.display = "none";
+                        passwordContainer.style.display = "none";
+                        setTimeout(() => {
+                            window.location.href = "{shareAddress}";
+                        }, 1500);
+                    } else {
+                        showStatus("❌ Upload failed: " + xhr.responseText, "error");
+                    }
+                };
+
+                xhr.onerror = () => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i data-lucide="send"></i> Upload File';
+                    if (window.lucide) window.lucide.createIcons();
+                    showStatus("❌ Network error occurred during upload.", "error");
+                };
+
+                xhr.send(formData);
+
+            } catch (err) {
+                showStatus("❌ Error: " + err.message, "error");
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showStatus(msg, type) {
+            statusEl.textContent = msg;
+            statusEl.className = `status-box status-${type}`;
+            statusEl.style.display = "flex";
+        }
+
+        function formatBytes(bytes, decimals = 2) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+        }
+    </script>
+</body>
 </html>

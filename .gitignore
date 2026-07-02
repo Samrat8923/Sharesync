@@ -104,3 +104,11 @@ dist
 
 # TernJS port file
 .tern-port
+
+# App-specific runtime storage
+data/
+web_send/
+received_files/
+.vs/
+.gemini/
+*.enc

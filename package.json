@@ -37,11 +37,17 @@
   },
   "homepage": "https://github.com/parvardegr/sharing#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "clipboardy": "^3.0.0",
-    "express": "^4.18.1",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
     "express-basic-auth": "^1.2.1",
     "express-fileupload": "^1.4.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
     "portfinder": "^1.0.32",
+    "qrcode": "^1.5.4",
     "qrcode-terminal": "^0.12.0",
     "serve-handler": "github:parvardegr/serve-handler#feature/support-url-prefix",
     "yargs": "^17.6.0"
